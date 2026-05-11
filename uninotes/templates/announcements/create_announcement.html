@@ -1,0 +1,77 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="min-h-screen bg-gray-100 flex items-center justify-center p-8">
+
+    <div class="bg-white rounded-3xl shadow-2xl p-10 w-full max-w-4xl">
+
+        <!-- HEADER -->
+
+        <div class="mb-10">
+
+            <h1 class="text-5xl font-bold text-gray-800 mb-4">
+
+                Create Announcement
+
+            </h1>
+
+            <p class="text-gray-500 text-lg">
+
+                {{ classroom.section }}
+
+            </p>
+
+        </div>
+
+        <!-- FORM -->
+
+        <form method="POST" class="space-y-8">
+
+            {% csrf_token %}
+
+            <!-- TITLE -->
+
+            <div>
+
+                <label class="block mb-3 text-lg font-semibold text-gray-700">
+
+                    Announcement Title
+
+                </label>
+
+                {{ form.title }}
+
+            </div>
+
+            <!-- CONTENT -->
+
+            <div>
+
+                <label class="block mb-3 text-lg font-semibold text-gray-700">
+
+                    Announcement Content
+
+                </label>
+
+                {{ form.content }}
+
+            </div>
+
+            <!-- BUTTON -->
+
+            <button
+                type="submit"
+                class="w-full bg-blue-600 hover:bg-blue-700 transition text-white py-5 rounded-2xl text-xl font-semibold shadow-lg">
+
+                Publish Announcement
+
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

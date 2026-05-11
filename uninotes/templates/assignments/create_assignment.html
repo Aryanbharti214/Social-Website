@@ -1,0 +1,79 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="min-h-screen bg-gray-100 flex items-center justify-center p-8">
+
+    <div class="bg-white rounded-3xl shadow-2xl p-10 w-full max-w-3xl">
+
+        <div class="mb-10">
+
+            <h1 class="text-5xl font-bold text-gray-800 mb-4">
+
+                Create Assignment
+
+            </h1>
+
+            <p class="text-gray-500 text-lg">
+
+                {{ subject.name }}
+
+            </p>
+
+        </div>
+
+        <form method="POST" class="space-y-6">
+
+            {% csrf_token %}
+
+            <div>
+
+                <label class="block mb-2 font-semibold text-gray-700">
+
+                    Title
+
+                </label>
+
+                {{ form.title }}
+
+            </div>
+
+            <div>
+
+                <label class="block mb-2 font-semibold text-gray-700">
+
+                    Description
+
+                </label>
+
+                {{ form.description }}
+
+            </div>
+
+            <div>
+
+                <label class="block mb-2 font-semibold text-gray-700">
+
+                    Due Date
+
+                </label>
+
+                {{ form.due_date }}
+
+            </div>
+
+            <button
+                type="submit"
+                class="w-full bg-blue-600 hover:bg-blue-700 transition text-white py-4 rounded-2xl text-lg font-semibold">
+
+                Create Assignment
+
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

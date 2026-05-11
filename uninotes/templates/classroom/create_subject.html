@@ -1,0 +1,97 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="min-h-screen bg-gray-100 flex items-center justify-center p-8">
+
+    <div class="bg-white rounded-3xl shadow-2xl p-10 w-full max-w-3xl">
+
+        <div class="mb-10">
+
+            <h1 class="text-5xl font-bold text-gray-800 mb-4">
+
+                Add Subject
+
+            </h1>
+
+            <p class="text-gray-500 text-lg">
+
+                {{ classroom.section }}
+
+            </p>
+
+        </div>
+
+        <form method="POST" class="space-y-6">
+
+            {% csrf_token %}
+
+            <!-- ERRORS -->
+
+            {% if form.errors %}
+
+            <div class="bg-red-100 border border-red-300 text-red-700 p-4 rounded-2xl">
+
+                {{ form.errors }}
+
+            </div>
+
+            {% endif %}
+
+            <!-- NAME -->
+
+            <div>
+
+                <label class="block mb-2 font-semibold text-gray-700">
+
+                    Subject Name
+
+                </label>
+
+                {{ form.name }}
+
+            </div>
+
+            <!-- CODE -->
+
+            <div>
+
+                <label class="block mb-2 font-semibold text-gray-700">
+
+                    Subject Code
+
+                </label>
+
+                {{ form.code }}
+
+            </div>
+
+            <!-- SEMESTER -->
+
+            <div>
+
+                <label class="block mb-2 font-semibold text-gray-700">
+
+                    Semester
+
+                </label>
+
+                {{ form.semester }}
+
+            </div>
+
+            <button
+                type="submit"
+                class="w-full bg-blue-600 hover:bg-blue-700 transition text-white py-4 rounded-2xl text-lg font-semibold">
+
+                Add Subject
+
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

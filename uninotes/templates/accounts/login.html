@@ -1,0 +1,171 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="min-h-screen bg-gray-100 flex items-center justify-center px-4 py-16">
+
+    <div class="bg-white w-full max-w-5xl rounded-3xl shadow-2xl overflow-hidden">
+
+        <div class="grid grid-cols-1 lg:grid-cols-2">
+
+            <!-- LEFT PANEL -->
+
+            <div class="hidden lg:flex bg-gradient-to-br from-blue-600 to-indigo-700 text-white p-14 flex-col justify-center">
+
+                <h1 class="text-5xl font-bold leading-tight mb-6">
+
+                    Welcome Back
+
+                </h1>
+
+                <p class="text-xl text-blue-100 leading-relaxed mb-10">
+
+                    Access your classroom, notes, assignments,
+                    announcements and academic resources all in one place.
+
+                </p>
+
+              
+
+            </div>
+
+            <!-- RIGHT PANEL -->
+
+            <div class="p-10 lg:p-14 flex flex-col justify-center">
+
+                <!-- HEADER -->
+
+                <div class="mb-10 text-center lg:text-left">
+
+                    <h2 class="text-5xl font-bold text-gray-800 mb-3">
+                        Login
+                    </h2>
+
+                    <p class="text-gray-500 text-lg">
+                        Sign in to continue to UniNotes
+                    </p>
+
+                </div>
+
+                <!-- FORM -->
+
+                <form method="POST" class="space-y-6">
+
+                    {% csrf_token %}
+
+                    <!-- USERNAME -->
+
+                    <div>
+
+                        <label class="block mb-2 font-semibold text-gray-700">
+                            Username
+                        </label>
+
+                        <input
+                            type="text"
+                            name="username"
+                            placeholder="Enter your username"
+                            class="w-full border border-gray-300 rounded-2xl px-5 py-4 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                            required
+                        >
+
+                    </div>
+
+                    <!-- PASSWORD -->
+
+                    <div>
+
+                        <label class="block mb-2 font-semibold text-gray-700">
+                            Password
+                        </label>
+
+                        <input
+                            type="password"
+                            name="password"
+                            placeholder="Enter your password"
+                            class="w-full border border-gray-300 rounded-2xl px-5 py-4 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                            required
+                        >
+
+                    </div>
+
+                    <!-- REMEMBER + FORGOT -->
+
+                    <div class="flex items-center justify-between text-sm">
+
+                        <label class="flex items-center gap-2 text-gray-600">
+
+                            <input
+                                type="checkbox"
+                                class="rounded border-gray-300 text-blue-600 focus:ring-blue-500"
+                            >
+
+                            Remember me
+
+                        </label>
+
+                        <a
+                            href="#"
+                            class="text-blue-600 hover:underline font-medium">
+
+                            Forgot Password?
+
+                        </a>
+
+                    </div>
+
+                    <!-- BUTTON -->
+
+                    <button
+                        type="submit"
+                        class="w-full bg-blue-600 hover:bg-blue-700 transition text-white py-4 rounded-2xl text-xl font-semibold shadow-lg">
+
+                        Login
+
+                    </button>
+
+                </form>
+
+                <!-- SIGNUP LINKS -->
+
+                <div class="mt-10 space-y-3 text-center">
+
+                    <p class="text-gray-600">
+
+                        Don't have a student account?
+
+                        <a
+                            href="{% url 'student_signup' %}"
+                            class="text-blue-600 font-semibold hover:underline">
+
+                            Student Signup
+
+                        </a>
+
+                    </p>
+
+                    <p class="text-gray-600">
+
+                        Are you a professor?
+
+                        <a
+                            href="{% url 'professor_signup' %}"
+                            class="text-green-600 font-semibold hover:underline">
+
+                            Professor Signup
+
+                        </a>
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

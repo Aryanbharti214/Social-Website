@@ -1,0 +1,130 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="min-h-screen bg-gray-100 flex items-center justify-center py-10 px-4">
+
+    <div class="bg-white w-full max-w-3xl rounded-3xl shadow-2xl p-10">
+
+        <div class="mb-10">
+
+            <h1 class="text-5xl font-bold text-gray-800 mb-3">
+                Upload Resource
+            </h1>
+
+            <p class="text-gray-500 text-lg">
+                Upload notes, books, PYQs or assignments
+            </p>
+
+        </div>
+
+        <form method="POST"
+              enctype="multipart/form-data"
+              class="space-y-6">
+
+            {% csrf_token %}
+
+            <!-- TITLE -->
+
+            <div>
+
+                <label class="block mb-2 font-semibold text-gray-700">
+                    Title
+                </label>
+
+                <input
+                    type="text"
+                    name="title"
+                    placeholder="Enter title"
+                    class="w-full border border-gray-300 rounded-2xl px-5 py-4 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    required
+                >
+
+            </div>
+
+            <!-- DESCRIPTION -->
+
+            <div>
+
+                <label class="block mb-2 font-semibold text-gray-700">
+                    Description
+                </label>
+
+                <textarea
+                    name="description"
+                    rows="5"
+                    placeholder="Write resource description..."
+                    class="w-full border border-gray-300 rounded-2xl px-5 py-4 focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+
+            </div>
+
+            <!-- CATEGORY -->
+
+            <div>
+
+                <label class="block mb-2 font-semibold text-gray-700">
+                    Category
+                </label>
+
+                <select
+                    name="category"
+                    class="w-full border border-gray-300 rounded-2xl px-5 py-4 focus:outline-none focus:ring-2 focus:ring-blue-500">
+
+                    <option value="notes">
+                        Notes
+                    </option>
+
+                    <option value="book">
+                        Book
+                    </option>
+
+                    <option value="pyq">
+                        PYQ
+                    </option>
+
+                    <option value="assignment">
+                        Assignment
+                    </option>
+
+                    <option value="lab">
+                        Lab Manual
+                    </option>
+
+                </select>
+
+            </div>
+
+            <!-- FILE -->
+
+            <div>
+
+                <label class="block mb-2 font-semibold text-gray-700">
+                    Upload File
+                </label>
+
+                <input
+                    type="file"
+                    name="file"
+                    class="w-full border border-gray-300 rounded-2xl px-5 py-4 bg-white"
+                    required
+                >
+
+            </div>
+
+            <!-- BUTTON -->
+
+            <button
+                type="submit"
+                class="w-full bg-blue-600 hover:bg-blue-700 transition text-white py-4 rounded-2xl text-xl font-semibold shadow-lg">
+
+                Upload Resource
+
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}
