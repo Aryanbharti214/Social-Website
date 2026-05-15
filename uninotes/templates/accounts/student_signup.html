@@ -2,295 +2,245 @@
 
 {% block content %}
 
-<div class="min-h-screen bg-gray-100 flex items-center justify-center py-16 px-4">
+<div class="min-h-screen bg-gray-50 flex items-center justify-center px-4 py-10">
 
-    <div class="bg-white w-full max-w-5xl rounded-3xl shadow-2xl overflow-hidden">
+    <div class="w-full max-w-4xl bg-white border border-gray-200 rounded-2xl p-8 shadow-sm">
 
-        <div class="grid grid-cols-1 lg:grid-cols-2">
+        <div class="mb-8">
 
-            <!-- LEFT SIDE -->
+            <h1 class="text-2xl font-semibold text-gray-900 mb-2">
+                Student Signup
+            </h1>
 
-            <div class="hidden lg:flex bg-blue-600 text-white p-12 flex-col justify-center">
-
-                <h1 class="text-5xl font-bold leading-tight mb-6">
-                    Welcome to
-                    UniNotes
-                </h1>
-
-                <p class="text-xl text-blue-100 leading-relaxed mb-10">
-
-                    Your complete academic ecosystem for notes,
-                    assignments, announcements, classroom resources,
-                    PYQs and collaboration.
-
-                </p>
-
-                
-
-            </div>
-
-            <!-- RIGHT SIDE -->
-
-            <div class="p-10 lg:p-14">
-
-                <!-- HEADER -->
-
-                <div class="mb-10">
-
-                    <h2 class="text-5xl font-bold text-gray-800 mb-3">
-                        Student Signup
-                    </h2>
-
-                    <p class="text-gray-500 text-lg">
-                        Create your student account
-                    </p>
-
-                </div>
-
-                <!-- FORM -->
-
-                <form method="POST"
-                      enctype="multipart/form-data"
-                      class="space-y-6">
-
-                    {% csrf_token %}
-
-                    <!-- USERNAME + EMAIL -->
-
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-
-                        <div>
-
-                            <label class="block mb-2 font-semibold text-gray-700">
-                                Username
-                            </label>
-
-                            <input
-                                type="text"
-                                name="username"
-                                placeholder="Choose a username"
-                                class="w-full border border-gray-300 rounded-2xl px-5 py-4 focus:outline-none focus:ring-2 focus:ring-blue-500"
-                                required
-                            >
-
-                        </div>
-
-                        <div>
-
-                            <label class="block mb-2 font-semibold text-gray-700">
-                                Email Address
-                            </label>
-
-                            <input
-                                type="email"
-                                name="email"
-                                placeholder="Enter your email"
-                                class="w-full border border-gray-300 rounded-2xl px-5 py-4 focus:outline-none focus:ring-2 focus:ring-blue-500"
-                                required
-                            >
-
-                        </div>
-
-                    </div>
-
-                    <!-- REG NO + SECTION -->
-
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-
-                        <div>
-
-                            <label class="block mb-2 font-semibold text-gray-700">
-                                Registration Number
-                            </label>
-
-                            <input
-                                type="text"
-                                name="reg_no"
-                                placeholder="Enter registration number"
-                                class="w-full border border-gray-300 rounded-2xl px-5 py-4 focus:outline-none focus:ring-2 focus:ring-blue-500"
-                                required
-                            >
-
-                        </div>
-
-                        <div>
-
-                            <label class="block mb-2 font-semibold text-gray-700">
-                                Section
-                            </label>
-
-                            <input
-                                type="text"
-                                name="section"
-                                placeholder="Example: 24E1I2"
-                                class="w-full border border-gray-300 rounded-2xl px-5 py-4 focus:outline-none focus:ring-2 focus:ring-blue-500"
-                                required
-                            >
-
-                        </div>
-
-                    </div>
-
-                    <!-- BRANCH + SEMESTER -->
-
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-
-                        <div>
-
-                            <label class="block mb-2 font-semibold text-gray-700">
-                                Branch
-                            </label>
-
-                            <select
-                                name="branch"
-                                class="w-full border border-gray-300 rounded-2xl px-5 py-4 focus:outline-none focus:ring-2 focus:ring-blue-500"
-                                required>
-
-                                <option value="">
-                                    Select Branch
-                                </option>
-
-                                <option value="CSE">
-                                    CSE
-                                </option>
-
-                                <option value="CSIT">
-                                    CSIT
-                                </option>
-
-                                <option value="IT">
-                                    IT
-                                </option>
-
-                                <option value="ETC">
-                                    ETC
-                                </option>
-
-                            </select>
-
-                        </div>
-
-                        <div>
-
-                            <label class="block mb-2 font-semibold text-gray-700">
-                                Semester
-                            </label>
-
-                            <select
-                                name="semester"
-                                class="w-full border border-gray-300 rounded-2xl px-5 py-4 focus:outline-none focus:ring-2 focus:ring-blue-500"
-                                required>
-
-                                <option value="">
-                                    Select Semester
-                                </option>
-
-                                <option value="1">Semester 1</option>
-                                <option value="2">Semester 2</option>
-                                <option value="3">Semester 3</option>
-                                <option value="4">Semester 4</option>
-                                <option value="5">Semester 5</option>
-                                <option value="6">Semester 6</option>
-                                <option value="7">Semester 7</option>
-                                <option value="8">Semester 8</option>
-
-                            </select>
-
-                        </div>
-
-                    </div>
-
-                    <!-- PROFILE PICTURE -->
-
-                    <div>
-
-                        <label class="block mb-2 font-semibold text-gray-700">
-                            Profile Picture
-                        </label>
-
-                        <input
-                            type="file"
-                            name="profile_picture"
-                            class="w-full border border-gray-300 rounded-2xl px-5 py-4 bg-white"
-                        >
-
-                    </div>
-
-                    <!-- PASSWORDS -->
-
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-
-                        <div>
-
-                            <label class="block mb-2 font-semibold text-gray-700">
-                                Password
-                            </label>
-
-                            <input
-                                type="password"
-                                name="password1"
-                                placeholder="Create password"
-                                class="w-full border border-gray-300 rounded-2xl px-5 py-4 focus:outline-none focus:ring-2 focus:ring-blue-500"
-                                required
-                            >
-
-                        </div>
-
-                        <div>
-
-                            <label class="block mb-2 font-semibold text-gray-700">
-                                Confirm Password
-                            </label>
-
-                            <input
-                                type="password"
-                                name="password2"
-                                placeholder="Confirm password"
-                                class="w-full border border-gray-300 rounded-2xl px-5 py-4 focus:outline-none focus:ring-2 focus:ring-blue-500"
-                                required
-                            >
-
-                        </div>
-
-                    </div>
-
-                    <!-- BUTTON -->
-
-                    <button
-                        type="submit"
-                        class="w-full bg-blue-600 hover:bg-blue-700 transition text-white py-4 rounded-2xl text-xl font-semibold shadow-lg">
-
-                        Create Account
-
-                    </button>
-
-                </form>
-
-                <!-- LOGIN -->
-
-                <div class="mt-8 text-center">
-
-                    <p class="text-gray-600">
-
-                        Already have an account?
-
-                        <a href="{% url 'login' %}"
-                           class="text-blue-600 font-semibold hover:underline">
-
-                            Login
-
-                        </a>
-
-                    </p>
-
-                </div>
-
-            </div>
+            <p class="text-sm text-gray-500">
+                Create your student account.
+            </p>
 
         </div>
+
+        <form
+            method="POST"
+            enctype="multipart/form-data"
+            class="space-y-5"
+        >
+
+            {% csrf_token %}
+
+            
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+
+                <div>
+
+                    <label class="block text-sm font-medium text-gray-700 mb-2">
+                        Username
+                    </label>
+
+                    <input
+                        type="text"
+                        name="username"
+                        placeholder="Enter username"
+                        class="w-full border border-gray-300 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+                        required
+                    >
+
+                </div>
+
+                <div>
+
+                    <label class="block text-sm font-medium text-gray-700 mb-2">
+                        Email
+                    </label>
+
+                    <input
+                        type="email"
+                        name="email"
+                        placeholder="Enter email"
+                        class="w-full border border-gray-300 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+                        required
+                    >
+
+                </div>
+
+            </div>
+
+            
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+
+                <div>
+
+                    <label class="block text-sm font-medium text-gray-700 mb-2">
+                        Registration Number
+                    </label>
+
+                    <input
+                        type="text"
+                        name="reg_no"
+                        placeholder="Registration Number"
+                        class="w-full border border-gray-300 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+                        required
+                    >
+
+                </div>
+
+                <div>
+
+                    <label class="block text-sm font-medium text-gray-700 mb-2">
+                        Section
+                    </label>
+
+                    <input
+                        type="text"
+                        name="section"
+                        placeholder="Section"
+                        class="w-full border border-gray-300 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+                        required
+                    >
+
+                </div>
+
+            </div>
+
+            
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+
+                <div>
+
+                    <label class="block text-sm font-medium text-gray-700 mb-2">
+                        Branch
+                    </label>
+
+                    <select
+                        name="branch"
+                        class="w-full border border-gray-300 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+                        required
+                    >
+
+                        <option value="">
+                            Select Branch
+                        </option>
+
+                        <option value="CSE">
+                            CSE
+                        </option>
+
+                        <option value="CSIT">
+                            CSIT
+                        </option>
+
+                        <option value="IT">
+                            IT
+                        </option>
+
+                        <option value="ETC">
+                            ECE
+                        </option>
+
+                    </select>
+
+                </div>
+
+                <div>
+
+                    <label class="block text-sm font-medium text-gray-700 mb-2">
+                        Semester
+                    </label>
+
+                    <select
+                        name="semester"
+                        class="w-full border border-gray-300 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+                        required
+                    >
+
+                        <option value="">
+                            Select Semester
+                        </option>
+
+                        <option value="1">Semester 1</option>
+                        <option value="2">Semester 2</option>
+                        <option value="3">Semester 3</option>
+                        <option value="4">Semester 4</option>
+                        <option value="5">Semester 5</option>
+                        <option value="6">Semester 6</option>
+                        <option value="7">Semester 7</option>
+                        <option value="8">Semester 8</option>
+
+                    </select>
+
+                </div>
+
+            </div>
+
+           
+
+            <div>
+
+                <label class="block text-sm font-medium text-gray-700 mb-2">
+                    Profile Picture
+                </label>
+
+                <input
+                    type="file"
+                    name="profile_picture"
+                    class="w-full border border-gray-300 rounded-xl px-4 py-3 bg-white text-sm"
+                >
+
+            </div>
+
+            
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+
+                <div>
+
+                    <label class="block text-sm font-medium text-gray-700 mb-2">
+                        Password
+                    </label>
+
+                    <input
+                        type="password"
+                        name="password1"
+                        placeholder="Password"
+                        class="w-full border border-gray-300 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+                        required
+                    >
+
+                </div>
+
+                <div>
+
+                    <label class="block text-sm font-medium text-gray-700 mb-2">
+                        Confirm Password
+                    </label>
+
+                    <input
+                        type="password"
+                        name="password2"
+                        placeholder="Confirm Password"
+                        class="w-full border border-gray-300 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+                        required
+                    >
+
+                </div>
+
+            </div>
+
+            
+
+            <button
+                type="submit"
+                class="w-full bg-blue-600 hover:bg-blue-700 text-white py-3 rounded-xl text-sm font-medium transition"
+            >
+                Create Account
+            </button>
+
+        </form>
 
     </div>
 
 </div>
 
 {% endblock %}
+

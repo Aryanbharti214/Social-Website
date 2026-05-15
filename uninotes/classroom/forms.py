@@ -1,5 +1,5 @@
 from django import forms
-from .models import Classroom, Subject
+from .models import Classroom, Subject, Semester
 
 
 class ClassroomForm(forms.ModelForm):
@@ -14,8 +14,18 @@ class ClassroomForm(forms.ModelForm):
             'semester',
         ]
 
-
 class SubjectForm(forms.ModelForm):
+
+    semester = forms.ModelChoiceField(
+
+        queryset=Semester.objects.all(),
+
+        empty_label="Select Semester",
+
+        widget=forms.Select(attrs={
+            'class': 'w-full border border-gray-300 rounded-2xl px-5 py-4 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 appearance-none'
+        })
+    )
 
     class Meta:
 
@@ -24,35 +34,19 @@ class SubjectForm(forms.ModelForm):
         fields = [
             'name',
             'code',
-            'semester',
+            'semester'
         ]
 
         widgets = {
 
-            'name': forms.TextInput(
-                attrs={
-                    'class': '''
-                    w-full p-4 rounded-2xl border
-                    border-gray-300
-                    '''
-                }
-            ),
+            'name': forms.TextInput(attrs={
+                'class': 'w-full border border-gray-300 rounded-2xl px-5 py-4',
+                'placeholder': 'Subject Name'
+            }),
 
-            'code': forms.TextInput(
-                attrs={
-                    'class': '''
-                    w-full p-4 rounded-2xl border
-                    border-gray-300
-                    '''
-                }
-            ),
-
-            'semester': forms.Select(
-                attrs={
-                    'class': '''
-                    w-full p-4 rounded-2xl border
-                    border-gray-300
-                    '''
-                }
-            ),
+            'code': forms.TextInput(attrs={
+                'class': 'w-full border border-gray-300 rounded-2xl px-5 py-4',
+                'placeholder': 'Subject Code'
+            }),
         }
+

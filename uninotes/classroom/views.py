@@ -74,34 +74,19 @@ from notifications.models import Notification
 
 @login_required
 def create_subject(request, classroom_id):
-
     if request.user.role != 'professor':
-
         return redirect('dashboard')
-
-    classroom = get_object_or_404(
-        Classroom,
-        id=classroom_id
-    )
+    classroom = get_object_or_404(Classroom,id=classroom_id)
 
     form = SubjectForm()
 
     if request.method == 'POST':
-
         form = SubjectForm(request.POST)
-
         if form.is_valid():
-
             subject = form.save(commit=False)
-
-            
             subject.classroom = classroom
-
             subject.professor = request.user
-
             subject.save()
-
-            
             for student in classroom.students.all():
 
                 Notification.objects.create(
@@ -121,14 +106,8 @@ def create_subject(request, classroom_id):
             print(form.errors)
 
     context = {
-
         'form': form,
-
         'classroom': classroom
     }
 
-    return render(
-        request,
-        'classroom/create_subject.html',
-        context
-    )
+    return render(request,'classroom/create_subject.html',context)

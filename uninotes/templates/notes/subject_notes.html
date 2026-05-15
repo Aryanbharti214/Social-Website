@@ -4,7 +4,7 @@
 
 <div class="min-h-screen bg-gray-100 p-6 lg:p-10">
 
-    <!-- HERO SECTION -->
+
 
     <div class="bg-gradient-to-r from-blue-600 to-indigo-700 rounded-3xl p-10 text-white mb-10 shadow-2xl">
 
@@ -47,9 +47,7 @@
 
                 {% if request.user.role == 'professor' %}
 
-<a
-    href="{% url 'upload_note' subject.id %}"
-    class="bg-white text-blue-700 hover:bg-blue-50 transition px-8 py-4 rounded-2xl text-lg font-bold text-center shadow-lg">
+<a href="{% url 'upload_note' subject.id %}" class="bg-white text-blue-700 hover:bg-blue-50 transition px-8 py-4 rounded-2xl text-lg font-bold text-center shadow-lg">
 
     Upload Resource
 
@@ -71,7 +69,7 @@
 
     </div>
 
-    <!-- STATS -->
+    
 
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-10">
 
@@ -145,7 +143,7 @@
 
     </div>
 
-    <!-- SEARCH -->
+    
 
     <div class="bg-white rounded-3xl shadow p-6 mb-8">
 
@@ -175,7 +173,7 @@
 
     </div>
 
-    <!-- FILTERS -->
+   
 
     <div class="flex flex-wrap gap-4 mb-10">
 
@@ -229,7 +227,7 @@
 
     </div>
 
-    <!-- NOTES GRID -->
+    
 
     <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-8">
 
@@ -237,7 +235,7 @@
 
         <div class="bg-white rounded-3xl shadow hover:shadow-2xl transition duration-300 overflow-hidden flex flex-col">
 
-            <!-- TOP -->
+           
 
             <div class="p-6">
 
@@ -299,7 +297,6 @@
 
                 </p>
 
-                <!-- META -->
 
                 <div class="space-y-3 text-sm text-gray-500">
 
@@ -363,7 +360,6 @@
 
             </div>
 
-            <!-- ACTIONS -->
 
             <div class="mt-auto p-6 pt-0">
 

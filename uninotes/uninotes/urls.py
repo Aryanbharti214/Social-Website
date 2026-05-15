@@ -22,7 +22,6 @@ from django.conf.urls.static import static
 urlpatterns = [
 
     path('admin/', admin.site.urls),
-
     path('', include('core.urls')),
     path('accounts/', include('accounts.urls')),
     path('classroom/',include('classroom.urls')),
@@ -30,6 +29,7 @@ urlpatterns = [
     path('assignments/',include('assignments.urls')),
     path('announcements/',include('announcements.urls')),
     path('notifications/',include('notifications.urls')),
+    path('repository/', include('repository.urls')),
 ]
 
 urlpatterns += static(

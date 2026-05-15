@@ -1,20 +1,10 @@
 from django.shortcuts import render
 from notifications.models import Notification
 # Create your views here.
-from django.shortcuts import (
-    render,
-    redirect,
-    get_object_or_404
-)
-
+from django.shortcuts import render,redirect,get_object_or_404
 from django.contrib.auth.decorators import login_required
-
 from .models import Assignment, Submission
-from .forms import (
-    AssignmentForm,
-    SubmissionForm
-)
-
+from .forms import AssignmentForm,SubmissionForm
 from classroom.models import Subject
 
 
@@ -49,8 +39,6 @@ def create_assignment(request, subject_id):
         Subject,
         id=subject_id
     )
-
-    # ONLY SUBJECT PROFESSOR
 
     if request.user != subject.professor:
 
@@ -95,11 +83,8 @@ def create_assignment(request, subject_id):
         'subject': subject
     }
 
-    return render(
-        request,
-        'assignments/create_assignment.html',
-        context
-    )
+    return render(request,'assignments/create_assignment.html',context)
+
 
 
 @login_required
@@ -111,33 +96,29 @@ def assignment_detail(request, pk):
     )
 
     submission = None
-
+    submissions = None
     if request.user.role == 'student':
 
         submission = Submission.objects.filter(
             assignment=assignment,
             student=request.user
         ).first()
+    elif request.user.role == 'professor':
 
-    submissions = None
+        if assignment.subject.professor == request.user:
 
-    if request.user == assignment.subject.professor:
-
-        submissions = Submission.objects.filter(
-            assignment=assignment
-        )
+            submissions = Submission.objects.filter(
+                assignment=assignment
+            ).select_related('student')
 
     context = {
+
         'assignment': assignment,
         'submission': submission,
-        'submissions': submissions
+        'submissions': submissions,
     }
 
-    return render(
-        request,
-        'assignments/assignment_detail.html',
-        context
-    )
+    return render(request,'assignments/assignment_detail.html',context)
 
 
 @login_required
@@ -170,27 +151,16 @@ def submit_assignment(request, pk):
         )
 
         if form.is_valid():
-
             submission = form.save(commit=False)
-
             submission.assignment = assignment
-
             submission.student = request.user
-
             submission.save()
-
-            return redirect(
-                'assignment_detail',
-                assignment.id
-            )
+            return redirect('assignment_detail',assignment.id)
 
     context = {
         'form': form,
         'assignment': assignment
     }
 
-    return render(
-        request,
-        'assignments/submit_assignment.html',
-        context
-    )
+    return render(request,'assignments/submit_assignment.html',context)
+

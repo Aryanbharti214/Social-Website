@@ -2,64 +2,96 @@
 
 {% block content %}
 
-<div class="container mx-auto py-10">
+<div class="min-h-screen bg-gray-50 p-6">
 
-    <div class="bg-white p-8 rounded-2xl shadow mb-10">
+    <div class="max-w-7xl mx-auto">
+        <div class="flex items-center justify-between mb-8">
 
-        <h1 class="text-5xl font-bold mb-4">
-            {{ classroom.section }}
-        </h1>
+            <div>
 
-        <p class="text-gray-600">
-            Section: {{ classroom.section }}
-        </p>
+                <h1 class="text-2xl font-semibold text-gray-900">
+                    {{ classroom.section }}
+                </h1>
 
-    </div>
+                <p class="text-sm text-gray-500 mt-1">
+                    Classroom subjects and resources
+                </p>
 
-    <div class="flex justify-between items-center mb-8">
+            </div>
 
-        <h2 class="text-3xl font-bold">
-            Subjects
-        </h2>
+            {% if request.user.role == 'professor' %}
 
-        <a href="{% url 'create_subject' classroom.id %}" class="bg-green-600 text-white px-5 py-3 rounded-xl">
+            <a
+                href="{% url 'create_subject' classroom.id %}"
+                class="bg-blue-600 hover:bg-blue-700 text-white px-5 py-3 rounded-xl text-sm font-medium transition"
+            >
+                Add Subject
+            </a>
 
-            Add Subject
-
-        </a>
-
-    </div>
-
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-
-        {% for subject in subjects %}
-
-        <div class="bg-white p-6 rounded-2xl shadow">
-
-            <h3 class="text-2xl font-bold">
-                {{ subject.name }}
-            </h3>
-
-            <p class="text-gray-500 mt-2">
-                {{ subject.code }}
-            </p>
-
-            <p class="text-gray-500 mt-2">
-
-                Professor:
-                <span class="font-semibold">
-                    {{ subject.professor.username }}
-                </span>
-
-            </p>
+            {% endif %}
 
         </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
 
-        {% empty %}
+            {% for subject in subjects %}
 
-        <p>No subjects yet.</p>
+            <div class="bg-white border border-gray-200 rounded-2xl p-5">
 
-        {% endfor %}
+                <div class="flex items-center justify-between mb-5">
+
+                    <div class="w-10 h-10 rounded-lg bg-gray-100 flex items-center justify-center text-sm font-semibold text-gray-700">
+                        {{ subject.name|first }}
+                    </div>
+
+                    <span class="text-xs bg-gray-100 text-gray-600 px-3 py-1 rounded-full">
+                        {{ subject.code }}
+                    </span>
+
+                </div>
+
+                <h2 class="text-lg font-semibold text-gray-900 mb-2">
+                    {{ subject.name }}
+                </h2>
+
+                <p class="text-sm text-gray-500 mb-6">
+                    Professor:
+                    {{ subject.professor.username }}
+                </p>
+
+                <div class="flex gap-3">
+
+                    <a ref="{% url 'subject_notes' subject.id %}" class="flex-1 bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium py-2.5 rounded-lg text-center transition">
+                        Resources
+                    </a>
+
+                    <a
+                        href="{% url 'subject_assignments' subject.id %}"
+                        class="flex-1 border border-gray-200 hover:border-gray-300 text-gray-700 text-sm font-medium py-2.5 rounded-lg text-center transition"
+                    >
+                        Assignments
+                    </a>
+
+                </div>
+
+            </div>
+
+            {% empty %}
+
+            <div class="col-span-full bg-white border border-gray-200 rounded-2xl p-10 text-center">
+
+                <h2 class="text-lg font-semibold text-gray-900 mb-2">
+                    No subjects available
+                </h2>
+
+                <p class="text-sm text-gray-500">
+                    Subjects will appear here once added.
+                </p>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
 
     </div>
 

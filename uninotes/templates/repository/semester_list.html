@@ -1,0 +1,64 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="min-h-screen bg-gray-50 py-16 px-6">
+
+    <div class="max-w-7xl mx-auto">
+
+     
+
+        <div class="mb-14">
+
+            <h1 class="text-5xl font-bold text-gray-900 mb-4">
+
+                {{ branch }} Repository
+
+            </h1>
+
+            <p class="text-xl text-gray-500">
+
+                Browse semester-wise study materials and resources.
+
+            </p>
+
+        </div>
+
+
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+
+            {% for sem in semesters %}
+
+            <a href="{% url 'subject_view' branch sem %}"
+               class="bg-white border border-gray-200 rounded-3xl p-8 shadow-sm hover:shadow-lg transition duration-300">
+
+                <div class="w-16 h-16 rounded-2xl bg-blue-100 flex items-center justify-center text-blue-600 text-2xl font-bold mb-6">
+
+                    {{ sem }}
+
+                </div>
+
+                <h2 class="text-3xl font-bold text-gray-900 mb-3">
+
+                    Semester {{ sem }}
+
+                </h2>
+
+                <p class="text-gray-500 text-lg">
+
+                    Access subjects and materials.
+
+                </p>
+
+            </a>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

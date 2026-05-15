@@ -4,9 +4,5 @@ from .views import notifications_page
 
 urlpatterns = [
 
-    path(
-        '',
-        notifications_page,
-        name='notifications'
-    ),
+    path('',notifications_page,name='notifications'),
 ]

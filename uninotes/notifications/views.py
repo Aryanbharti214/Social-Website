@@ -13,15 +13,10 @@ def notifications_page(request):
     notifications = Notification.objects.filter(
         user=request.user
     ).order_by('-created_at')
-
-    # MARK ALL READ
-
     notifications.update(is_read=True)
-
     context = {
         'notifications': notifications
     }
-
     return render(
         request,
         'notifications/notifications.html',

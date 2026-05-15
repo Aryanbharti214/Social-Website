@@ -2,75 +2,120 @@
 
 {% block content %}
 
-<div class="min-h-screen bg-gray-100 flex items-center justify-center p-8">
+<div class="min-h-screen bg-gradient-to-br from-slate-100 via-gray-100 to-blue-50 py-16 px-6">
 
-    <div class="bg-white rounded-3xl shadow-2xl p-10 w-full max-w-3xl">
+    <div class="max-w-4xl mx-auto">
 
         <div class="mb-10">
 
-            <h1 class="text-5xl font-bold text-gray-800 mb-4">
+            <div class="inline-flex items-center gap-3 bg-blue-100 text-blue-700 px-5 py-2 rounded-full text-sm font-semibold mb-5">
+
+                Assignment Panel
+
+            </div>
+
+            <h1 class="text-6xl font-bold text-gray-900 leading-tight">
 
                 Create Assignment
 
             </h1>
 
-            <p class="text-gray-500 text-lg">
+            <p class="text-gray-500 text-xl mt-4">
 
-                {{ subject.name }}
-
+                Subject:
+                <span class="font-semibold text-gray-700">
+                    {{ subject.name }}
+                </span>
             </p>
 
         </div>
 
-        <form method="POST" class="space-y-6">
+        
 
-            {% csrf_token %}
+        <div class="bg-white rounded-[32px] shadow-xl border border-gray-200 overflow-hidden">
 
-            <div>
+            <div class="px-10 py-8 border-b border-gray-100 bg-gradient-to-r from-blue-50 to-indigo-50">
 
-                <label class="block mb-2 font-semibold text-gray-700">
+                <h2 class="text-2xl font-bold text-gray-800">
 
-                    Title
+                    Assignment Details
 
-                </label>
+                </h2>
 
-                {{ form.title }}
+                <p class="text-gray-500 mt-2">
 
-            </div>
+                    Fill all details carefully before publishing.
 
-            <div>
-
-                <label class="block mb-2 font-semibold text-gray-700">
-
-                    Description
-
-                </label>
-
-                {{ form.description }}
+                </p>
 
             </div>
 
-            <div>
+            
 
-                <label class="block mb-2 font-semibold text-gray-700">
+            <form method="POST" class="p-10 space-y-8">
 
-                    Due Date
+                {% csrf_token %}
+                <div>
 
-                </label>
+                    <label class="block mb-3 font-semibold text-gray-700 text-lg">
 
-                {{ form.due_date }}
+                        Assignment Title
 
-            </div>
+                    </label>
 
-            <button
-                type="submit"
-                class="w-full bg-blue-600 hover:bg-blue-700 transition text-white py-4 rounded-2xl text-lg font-semibold">
+                    {{ form.title }}
 
-                Create Assignment
+                </div>
+                <div>
 
-            </button>
+                    <label class="block mb-3 font-semibold text-gray-700 text-lg">
 
-        </form>
+                        Description
+
+                    </label>
+
+                    {{ form.description }}
+
+                </div>
+
+                
+
+                <div>
+
+                    <label class="block mb-3 font-semibold text-gray-700 text-lg">
+
+                        Due Date
+
+                    </label>
+
+                    {{ form.due_date }}
+
+                </div>
+
+                
+
+                <div class="pt-4 flex items-center gap-4">
+
+                    <button
+                        type="submit"
+                        class="flex-1 bg-blue-600 hover:bg-blue-700 transition-all duration-300 text-white py-5 rounded-2xl text-lg font-semibold shadow-lg hover:shadow-blue-200">
+
+                        Create Assignment
+
+                    </button>
+
+                    <a href="javascript:history.back()"
+                       class="px-8 py-5 rounded-2xl border border-gray-300 text-gray-700 font-semibold hover:bg-gray-100 transition">
+
+                        Cancel
+
+                    </a>
+
+                </div>
+
+            </form>
+
+        </div>
 
     </div>
 

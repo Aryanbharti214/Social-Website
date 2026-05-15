@@ -15,30 +15,10 @@ class StudentSignupForm(UserCreationForm):
 
     class Meta:
         model = User
-
-        fields = [
-            'username',
-            'email',
-            'reg_no',
-            'section',
-            'branch',
-            'semester',
-            'profile_picture',
-            'password1',
-            'password2',
-        ]
+        fields = ['username','email','reg_no','section','branch','semester','profile_picture','password1','password2',]
 
 
 class ProfessorSignupForm(UserCreationForm):
-
     class Meta:
         model = User
-
-        fields = [
-            'username',
-            'email',
-            'branch',
-            'profile_picture',
-            'password1',
-            'password2',
-        ]
+        fields = ['username','email','branch','profile_picture','password1','password2',]

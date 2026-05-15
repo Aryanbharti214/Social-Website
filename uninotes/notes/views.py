@@ -18,8 +18,6 @@ from classroom.models import Subject
 @login_required
 def upload_note(request, subject_id):
 
-    # ONLY PROFESSORS CAN UPLOAD
-
     if request.user.role != 'professor':
 
         return redirect('dashboard')
@@ -75,11 +73,7 @@ def upload_note(request, subject_id):
         'subject': subject
     }
 
-    return render(
-        request,
-        'notes/upload_note.html',
-        context
-    )
+    return render(request,'notes/upload_note.html',context)
 
 @login_required
 def subject_notes(request, subject_id):
@@ -111,11 +105,7 @@ def subject_notes(request, subject_id):
         'notes': notes
     }
 
-    return render(
-        request,
-        'notes/subject_notes.html',
-        context
-    )
+    return render(request,'notes/subject_notes.html',context)
 
 
 @login_required
@@ -130,11 +120,7 @@ def note_detail(request, pk):
         'note': note
     }
 
-    return render(
-        request,
-        'notes/note_detail.html',
-        context
-    )
+    return render(request,'notes/note_detail.html',context)
 
 
 @login_required
@@ -149,30 +135,18 @@ def download_note(request, pk):
 
     note.save()
 
-    return redirect(
-        note.file.url
-    )
+    return redirect(note.file.url)
 
 
 @login_required
 def delete_note(request, pk):
 
-    note = get_object_or_404(
-        Note,
-        id=pk
-    )
-
-    # ONLY OWNER CAN DELETE
-
+    note = get_object_or_404(Note,id=pk)
     if note.uploaded_by != request.user:
-
         return redirect('dashboard')
 
     subject_id = note.subject.id
 
     note.delete()
 
-    return redirect(
-        'subject_notes',
-        subject_id
-    )
+    return redirect('subject_notes',subject_id)

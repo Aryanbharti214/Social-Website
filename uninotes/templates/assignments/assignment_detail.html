@@ -8,7 +8,7 @@
 
         <div class="bg-white rounded-3xl shadow-2xl overflow-hidden">
 
-            <!-- HEADER -->
+           
 
             <div class="bg-gradient-to-r from-blue-600 to-indigo-700 p-10 text-white">
 
@@ -26,7 +26,7 @@
 
             </div>
 
-            <!-- CONTENT -->
+            
 
             <div class="p-10">
 
@@ -82,7 +82,7 @@
 
                 </div>
 
-                <!-- STUDENT -->
+               
 
                 {% if request.user.role == 'student' %}
 
@@ -119,7 +119,7 @@
 
                 {% endif %}
 
-                <!-- PROFESSOR -->
+                
 
                 {% if submissions %}
 
@@ -154,10 +154,7 @@
 
                             </div>
 
-                            <a
-                                href="{{ sub.file.url }}"
-                                target="_blank"
-                                class="bg-blue-600 hover:bg-blue-700 transition text-white px-6 py-3 rounded-xl font-semibold">
+                            <a href="{{ sub.file.url }}" target="_blank" class="bg-blue-600 hover:bg-blue-700 transition text-white px-6 py-3 rounded-xl font-semibold">
 
                                 View Submission
 

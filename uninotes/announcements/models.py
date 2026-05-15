@@ -13,8 +13,7 @@ class Announcement(models.Model):
     classroom = models.ForeignKey(
         Classroom,
         on_delete=models.CASCADE,
-        related_name='announcements'
-    )
+        related_name='announcements')
     title = models.CharField(max_length=255)
     content = models.TextField()
     created_by = models.ForeignKey(

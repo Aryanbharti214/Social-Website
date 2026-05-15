@@ -2,25 +2,370 @@
 
 {% block content %}
 
-<section class="container mx-auto py-20">
+<div class="bg-white overflow-hidden">
 
-    <div class="text-center">
 
-        <h1 class="text-6xl font-bold mb-6">
-            One Platform For Your Entire Classroom
-        </h1>
+    <section class="relative border-b border-gray-100">
 
-        <p class="text-xl text-gray-600 mb-10">
-            Notes • PYQs • Assignments • Announcements
-        </p>
+        <div class="absolute inset-0 overflow-hidden">
 
-        <a href="#"
-           class="bg-blue-600 text-white px-8 py-4 rounded-xl">
-           Get Started
-        </a>
+            <div class="absolute top-0 left-1/3 w-[500px] h-[500px] bg-blue-100 rounded-full blur-3xl opacity-40"></div>
 
-    </div>
+            <div class="absolute bottom-0 right-0 w-[400px] h-[400px] bg-indigo-100 rounded-full blur-3xl opacity-40"></div>
 
-</section>
+        </div>
+
+        <div class="relative max-w-7xl mx-auto px-6 py-24 lg:py-32">
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
+
+                
+
+                <div>
+
+                    <span class="inline-flex items-center px-5 py-2 rounded-full bg-blue-50 text-blue-600 text-sm font-semibold mb-8 border border-blue-100">
+
+                        Modern Classroom Workspace
+
+                    </span>
+
+                    <h1 class="text-5xl lg:text-7xl font-bold text-gray-900 leading-tight mb-8">
+
+                        Manage your entire academic workflow in one platform.
+
+                    </h1>
+
+                    <p class="text-xl text-gray-500 leading-relaxed mb-10 max-w-2xl">
+
+                        UniNotes helps students and professors collaborate through assignments,
+                        classroom resources, announcements, notes and academic management.
+
+                    </p>
+
+                    
+
+<div class="flex flex-wrap gap-4 mb-14">
+
+    <a href="{% url 'login' %}" class="bg-blue-50 hover:bg-blue-100 border border-blue-100 text-blue-700 px-8 py-4 rounded-2xl font-semibold transition shadow-sm">
+    Login
+</a>
+
+    <a href="{% url 'student_signup' %}" class="bg-blue-600 hover:bg-blue-700 text-white px-8 py-4 rounded-2xl font-semibold transition shadow-xl shadow-blue-200">
+        Student Signup
+    </a>
+
+    <a href="{% url 'professor_signup' %}" class="bg-blue-50 hover:bg-blue-100 border border-blue-100 text-blue-700 px-8 py-4 rounded-2xl font-semibold transition shadow-sm">
+        Professor Signup
+    </a>
+<a href="{% url 'repository_home' %}" class="bg-blue-50 hover:bg-blue-100 border border-blue-100 text-blue-700 px-8 py-4 rounded-2xl font-semibold transition shadow-sm">
+    Explore Repository
+</a>
+</div>
+
+                  
+
+                    <div class="grid grid-cols-3 gap-6">
+
+                        <div>
+
+                            <h2 class="text-4xl font-bold text-gray-900">
+                                24/7
+                            </h2>
+
+                            <p class="text-sm text-gray-500 mt-2">
+                                Access Anywhere
+                            </p>
+
+                        </div>
+
+                        <div>
+
+                            <h2 class="text-4xl font-bold text-gray-900">
+                                Fast
+                            </h2>
+
+                            <p class="text-sm text-gray-500 mt-2">
+                                Assignment Workflow
+                            </p>
+
+                        </div>
+
+                        <div>
+
+                            <h2 class="text-4xl font-bold text-gray-900">
+                                Smart
+                            </h2>
+
+                            <p class="text-sm text-gray-500 mt-2">
+                                Notifications
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+               
+
+                <div class="relative">
+
+                    
+
+                    <div class="absolute -top-8 -left-8 bg-white border border-gray-200 rounded-3xl p-5 shadow-xl z-10">
+
+                        <p class="text-sm text-gray-500 mb-2">
+                            Active Students
+                        </p>
+
+                        <h2 class="text-3xl font-bold text-gray-900">
+                            120+
+                        </h2>
+
+                    </div>
+
+                    
+
+                    <div class="bg-gray-900 rounded-[40px] p-8 shadow-2xl">
+
+                       
+
+                        <div class="bg-white rounded-3xl p-6 mb-6">
+
+                            <div class="flex items-center justify-between mb-8">
+
+                                <div>
+
+                                    <p class="text-sm text-gray-500">
+                                        Classroom
+                                    </p>
+
+                                    <h2 class="text-3xl font-bold text-gray-900">
+                                        24E1I2
+                                    </h2>
+
+                                </div>
+
+                                <span class="bg-blue-50 text-blue-600 px-4 py-2 rounded-full text-sm font-semibold">
+                                    Semester 4
+                                </span>
+
+                            </div>
+
+                            <div class="grid grid-cols-3 gap-4">
+
+                                <div class="bg-gray-50 rounded-2xl p-5">
+
+                                    <p class="text-sm text-gray-500 mb-2">
+                                        Subjects
+                                    </p>
+
+                                    <h3 class="text-3xl font-bold text-gray-900">
+                                        6
+                                    </h3>
+
+                                </div>
+
+                                <div class="bg-gray-50 rounded-2xl p-5">
+
+                                    <p class="text-sm text-gray-500 mb-2">
+                                        Notes
+                                    </p>
+
+                                    <h3 class="text-3xl font-bold text-gray-900">
+                                        124
+                                    </h3>
+
+                                </div>
+
+                                <div class="bg-gray-50 rounded-2xl p-5">
+
+                                    <p class="text-sm text-gray-500 mb-2">
+                                        Assignments
+                                    </p>
+
+                                    <h3 class="text-3xl font-bold text-gray-900">
+                                        18
+                                    </h3>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                     
+
+                        <div class="space-y-4">
+
+                            <div class="bg-white rounded-2xl p-5 flex items-center justify-between hover:scale-[1.02] transition">
+
+                                <div>
+
+                                    <h3 class="font-semibold text-gray-900">
+                                        Database Management System
+                                    </h3>
+
+                                    <p class="text-sm text-gray-500 mt-1">
+                                        Notes • Assignments • Resources
+                                    </p>
+
+                                </div>
+
+                                <button class="bg-blue-600 text-white px-5 py-2 rounded-xl text-sm font-medium">
+                                    Open
+                                </button>
+
+                            </div>
+
+                            <div class="bg-white rounded-2xl p-5 flex items-center justify-between hover:scale-[1.02] transition">
+
+                                <div>
+
+                                    <h3 class="font-semibold text-gray-900">
+                                        Operating Systems
+                                    </h3>
+
+                                    <p class="text-sm text-gray-500 mt-1">
+                                        Notes • Assignments • Resources
+                                    </p>
+
+                                </div>
+
+                                <button class="bg-blue-600 text-white px-5 py-2 rounded-xl text-sm font-medium">
+                                    Open
+                                </button>
+
+                            </div>
+
+                            <div class="bg-white rounded-2xl p-5 flex items-center justify-between hover:scale-[1.02] transition">
+
+                                <div>
+
+                                    <h3 class="font-semibold text-gray-900">
+                                        Computer Networks
+                                    </h3>
+
+                                    <p class="text-sm text-gray-500 mt-1">
+                                        Notes • Assignments • Resources
+                                    </p>
+
+                                </div>
+
+                                <button class="bg-blue-600 text-white px-5 py-2 rounded-xl text-sm font-medium">
+                                    Open
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    
+
+    <section class="py-24">
+
+        <div class="max-w-7xl mx-auto px-6">
+
+            <div class="text-center mb-20">
+
+                <h2 class="text-5xl font-bold text-gray-900 mb-6">
+
+                    Built for smarter academic collaboration
+
+                </h2>
+
+                <p class="text-xl text-gray-500 max-w-3xl mx-auto">
+
+                    Everything needed to manage classrooms, assignments and academic resources efficiently.
+
+                </p>
+
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-8">
+
+                <div class="group border border-gray-200 rounded-3xl p-8 hover:shadow-2xl transition hover:-translate-y-2">
+
+                    <div class="w-16 h-16 rounded-2xl bg-blue-50 flex items-center justify-center text-2xl text-blue-600 mb-6">
+                        □
+                    </div>
+
+                    <h3 class="text-2xl font-semibold text-gray-900 mb-4">
+                        Classroom Management
+                    </h3>
+
+                    <p class="text-gray-500 leading-relaxed">
+                        Organize classrooms, sections and students seamlessly.
+                    </p>
+
+                </div>
+
+                <div class="group border border-gray-200 rounded-3xl p-8 hover:shadow-2xl transition hover:-translate-y-2">
+
+                    <div class="w-16 h-16 rounded-2xl bg-blue-50 flex items-center justify-center text-2xl text-blue-600 mb-6">
+                        ◉
+                    </div>
+
+                    <h3 class="text-2xl font-semibold text-gray-900 mb-4">
+                        Smart Notifications
+                    </h3>
+
+                    <p class="text-gray-500 leading-relaxed">
+                        Get instant updates for assignments and announcements.
+                    </p>
+
+                </div>
+
+                <div class="group border border-gray-200 rounded-3xl p-8 hover:shadow-2xl transition hover:-translate-y-2">
+
+                    <div class="w-16 h-16 rounded-2xl bg-blue-50 flex items-center justify-center text-2xl text-blue-600 mb-6">
+                        △
+                    </div>
+
+                    <h3 class="text-2xl font-semibold text-gray-900 mb-4">
+                        Notes & Resources
+                    </h3>
+
+                    <p class="text-gray-500 leading-relaxed">
+                        Share notes, books, PYQs and classroom materials.
+                    </p>
+
+                </div>
+
+                <div class="group border border-gray-200 rounded-3xl p-8 hover:shadow-2xl transition hover:-translate-y-2">
+
+                    <div class="w-16 h-16 rounded-2xl bg-blue-50 flex items-center justify-center text-2xl text-blue-600 mb-6">
+                        +
+                    </div>
+
+                    <h3 class="text-2xl font-semibold text-gray-900 mb-4">
+                        Assignment Workflow
+                    </h3>
+
+                    <p class="text-gray-500 leading-relaxed">
+                        Create, submit and manage assignments easily.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    
+
+</div>
 
 {% endblock %}

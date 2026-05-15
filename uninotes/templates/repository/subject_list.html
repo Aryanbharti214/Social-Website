@@ -1,0 +1,91 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="min-h-screen bg-gray-50 py-16 px-6">
+
+    <div class="max-w-7xl mx-auto">
+        <div class="mb-14">
+
+            <h1 class="text-5xl font-bold text-gray-900 mb-4">
+                Semester {{ semester }}
+            </h1>
+
+            <p class="text-xl text-gray-500">
+                {{ branch }} subjects and study materials.
+            </p>
+
+        </div>
+
+
+
+        {% if subjects %}
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+            {% for subject in subjects %}
+
+            <div class="bg-white rounded-3xl border border-gray-200 p-8 shadow-sm hover:shadow-lg transition duration-300">
+
+     
+
+                <div class="w-16 h-16 rounded-2xl bg-blue-100 flex items-center justify-center text-blue-600 text-2xl font-bold mb-6">
+
+                    {{ subject.name|slice:":1" }}
+
+                </div>
+
+                <h2 class="text-3xl font-bold text-gray-900 mb-4">
+
+                    {{ subject.name }}
+
+                </h2>
+
+  
+
+                <p class="text-gray-500 text-lg mb-8">
+
+                    Access notes, PYQs, assignments, books and lesson plans.
+
+                </p>
+
+           
+
+                <a href="{% url 'material_list' subject.id %}"
+                   class="block text-center bg-blue-600 hover:bg-blue-700 text-white py-4 rounded-2xl text-lg font-semibold transition">
+
+                    Open Subject
+
+                </a>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+        {% else %}
+
+        <div class="bg-white border border-gray-200 rounded-3xl p-24 text-center shadow-sm">
+
+            <h2 class="text-5xl font-bold text-gray-900 mb-6">
+
+                No Subjects Found
+
+            </h2>
+
+            <p class="text-gray-500 text-2xl">
+
+                Add subjects from admin panel first.
+
+            </p>
+
+        </div>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+{% endblock %}
